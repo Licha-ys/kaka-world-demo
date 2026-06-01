@@ -1,3 +1,5 @@
+import { getMikaStateConfig, resolveMikaStateFromStatus } from "../data/mikaStates.js";
+
 export const initialCharacterStatus = {
   hunger: 60,
   health: 80,
@@ -6,6 +8,9 @@ export const initialCharacterStatus = {
   burden: 10,
   level: 1,
   bodyTrend: "均衡",
+  mikaState: "default_idle",
+  animationClass: "mika-idle",
+  visualOverlay: "idle-gloss",
 };
 
 export const dailyEnergyTarget = 1800;
@@ -58,7 +63,15 @@ export function applyFoodEffects(status, food) {
     mood: clampStat(status.mood + food.effects.mood),
     burden: clampStat(status.burden + food.effects.burden),
   };
-  return { ...next, bodyTrend: getBodyTrend(next) };
+  const mikaState = food.mikaState || resolveMikaStateFromStatus(next);
+  const stateConfig = getMikaStateConfig(mikaState);
+  return {
+    ...next,
+    bodyTrend: stateConfig.statusText || getBodyTrend(next),
+    mikaState,
+    animationClass: food.animationClass || stateConfig.animationClass,
+    visualOverlay: food.visualOverlay || stateConfig.visualOverlay,
+  };
 }
 
 export function calculateTodayHealthScore(items, burden = 10) {
@@ -69,6 +82,7 @@ export function calculateTodayHealthScore(items, burden = 10) {
 }
 
 export function getFoodEnergy(food) {
+  if (typeof food.calories === "number") return food.calories;
   return calorieEnergyMap[food.calorieLevel] || 350;
 }
 
@@ -105,6 +119,8 @@ export function getDailySummary(items) {
 }
 
 export function getCharacterAdvice(status) {
+  const stateConfig = getMikaStateConfig(resolveMikaStateFromStatus(status));
+  if (status.mikaState && stateConfig.feedbackText) return stateConfig.feedbackText;
   if (status.energy < 30) return "今天可以安排一点轻松补能的食物，慢慢恢复状态。";
   if (status.burden > 60) return "身体有些负担，下一次可以选水或清爽食物。";
   if (status.health >= 80 && status.burden <= 25) return "今天状态不错，继续保持均衡饮食吧。";

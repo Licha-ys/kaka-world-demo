@@ -345,6 +345,14 @@ img {
   background: linear-gradient(180deg, rgba(176, 255, 237, 0.24), rgba(255, 255, 255, 0));
 }
 
+.character-state--hydrated::after {
+  opacity: 1;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.32) 42%, transparent 60%),
+    radial-gradient(circle at 48% 58%, rgba(139, 216, 255, 0.34), transparent 48%);
+  animation: waterShimmer 2.8s ease-in-out infinite;
+}
+
 .character-state--glow::after {
   opacity: 1;
   background: radial-gradient(circle at 50% 48%, rgba(255, 244, 172, 0.42), transparent 52%);
@@ -371,6 +379,43 @@ img {
 .character-state--glow .kaka-character-image,
 .character-state--fresh .kaka-character-image {
   filter: saturate(1.08) brightness(1.04) drop-shadow(0 18px 18px rgba(96, 123, 168, 0.16));
+}
+
+.character-state--hydrated .kaka-character-image {
+  filter: saturate(1.08) brightness(1.05) drop-shadow(0 18px 20px rgba(87, 172, 230, 0.18));
+}
+
+.mika-idle .kaka-character-image {
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+.mika-fresh .kaka-character-image {
+  animation: gentleFloat 2.8s ease-in-out infinite, freshGlow 2.6s ease-in-out infinite;
+}
+
+.mika-hydrated .kaka-character-image {
+  animation: softSway 3.2s ease-in-out infinite;
+}
+
+.mika-heavy .kaka-character-image {
+  animation: heavySink 2.8s ease-in-out infinite;
+}
+
+.mika-happy .kaka-character-image {
+  animation: happyJump 1.8s ease-in-out infinite;
+}
+
+.mika-tired .kaka-character-image {
+  animation: dimPulse 2.8s ease-in-out infinite;
+}
+
+.star-glow::before {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 207, 90, 0.6) 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 22%, rgba(255, 166, 201, 0.58) 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 72%, rgba(139, 216, 255, 0.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 68%, rgba(255, 255, 255, 0.74), transparent 42%),
+    linear-gradient(145deg, rgba(255, 235, 247, 0.72), rgba(231, 246, 255, 0.78));
 }
 
 .character-panel--featured {
@@ -745,6 +790,78 @@ img {
   }
   100% {
     transform: translateX(130%);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes freshGlow {
+  0%,
+  100% {
+    filter: saturate(1.08) brightness(1.04) drop-shadow(0 18px 18px rgba(96, 123, 168, 0.16));
+  }
+  50% {
+    filter: saturate(1.16) brightness(1.08) drop-shadow(0 18px 24px rgba(123, 207, 142, 0.28));
+  }
+}
+
+@keyframes waterShimmer {
+  0%,
+  100% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes softSway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(1.5deg);
+  }
+}
+
+@keyframes heavySink {
+  0%,
+  100% {
+    transform: translateY(3px) scale(0.99);
+  }
+  50% {
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@keyframes happyJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-14px) scale(1.02);
+  }
+}
+
+@keyframes dimPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateY(8px);
   }
 }
 

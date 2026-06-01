@@ -1,13 +1,16 @@
 import { useState } from "react";
+import { getMikaStateConfig, resolveMikaStateFromStatus } from "../data/mikaStates.js";
 import FeedbackBubble from "./FeedbackBubble.jsx";
 
 const mikaAssetPath = `${import.meta.env.BASE_URL}assets/generated/mika-core.png`;
 
 function getStateTone(status) {
-  if (status.burden >= 58) return "burden";
-  if (status.energy <= 32) return "tired";
-  if (status.mood >= 84) return "glow";
-  if (status.health >= 78 && status.burden <= 24) return "fresh";
+  const state = resolveMikaStateFromStatus(status);
+  if (state === "heavy_load") return "burden";
+  if (state === "low_energy") return "tired";
+  if (state === "good_mood") return "glow";
+  if (state === "hydrated") return "hydrated";
+  if (state === "fresh_light") return "fresh";
   return "balanced";
 }
 
@@ -21,10 +24,13 @@ export default function CharacterPanel({
 }) {
   const [assetFailed, setAssetFailed] = useState(false);
   const stateTone = getStateTone(status);
+  const stateConfig = getMikaStateConfig(resolveMikaStateFromStatus(status));
+  const animationClass = status.animationClass || stateConfig.animationClass;
+  const visualOverlay = status.visualOverlay || stateConfig.visualOverlay;
 
   return (
     <section
-      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} character-state--${stateTone} ${
+      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} character-state--${stateTone} ${animationClass} ${visualOverlay} ${
         featured ? "character-panel--featured" : ""
       }`}
     >

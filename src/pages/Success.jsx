@@ -18,8 +18,8 @@ export default function Success({ store }) {
       <section className="success-hero">
         <div className="success-message card">
           <span>MIKA 已收到</span>
-          <strong>状态变清爽啦！</strong>
-          <p>{latestFood?.feedback || "今天吃点清爽的东西真不错！"}</p>
+          <strong>状态变化啦！</strong>
+          <p>{latestFood?.feedbackText || latestFood?.feedback || "今天吃点清爽的东西真不错！"}</p>
         </div>
         <CharacterPanel
           status={character}

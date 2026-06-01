@@ -129,6 +129,7 @@ export function useKakaStore() {
     const changes = food.effects;
     const recordedFood = {
       ...food,
+      feedback: food.feedbackText || food.feedback,
       mealName: food.mealName || getMealName(),
       energyValue: food.energyValue || getFoodEnergy(food),
     };

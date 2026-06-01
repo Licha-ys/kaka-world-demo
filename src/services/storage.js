@@ -17,7 +17,7 @@ const CHARACTER_KEY = "kaka-world-character-status";
 const DAILY_RECORD_KEY = "kaka-world-daily-record";
 const SKIN_KEY = "kaka-world-pet-skins";
 const BODY_DATA_KEY = "kaka-world-body-data";
-const mealSlots = ["早餐", "午餐", "晚餐"];
+const mealSlots = ["早餐", "午餐", "晚餐", "零食"];
 
 // All MVP state is intentionally local-only so the demo can be packaged and run offline.
 function todayKey() {
@@ -65,7 +65,8 @@ function getMealName(date = new Date()) {
   const hour = date.getHours();
   if (hour < 11) return "早餐";
   if (hour < 16) return "午餐";
-  return "晚餐";
+  if (hour < 21) return "晚餐";
+  return "零食";
 }
 
 function normalizeSkinState(state) {

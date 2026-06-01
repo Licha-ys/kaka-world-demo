@@ -12,7 +12,7 @@ export default function Scan({ store }) {
 
   return (
     <>
-      <PageHeader title="拍照识别" subtitle="拍下你的食物，我来生成健康卡！" back />
+      <PageHeader title="拍照识别" subtitle="拍下你的食物，我来生成健康卡！" />
       <ScanUpload onReady={handleReady} />
     </>
   );

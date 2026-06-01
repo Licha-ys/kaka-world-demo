@@ -1,9 +1,10 @@
 import DailyLogItem from "../components/DailyLogItem.jsx";
 import ExpandablePanel from "../components/ExpandablePanel.jsx";
 import PageHeader from "../components/PageHeader.jsx";
+import { getCharacterAdvice } from "../services/healthRules.js";
 
 export default function Log({ store }) {
-  const { dailyRecord } = store;
+  const { character, dailyRecord } = store;
 
   return (
     <>
@@ -19,6 +20,7 @@ export default function Log({ store }) {
       <section className="card log-summary">
         <strong>MIKA 的今日小结</strong>
         <p>{dailyRecord.summary}</p>
+        <small>{getCharacterAdvice(character)}</small>
       </section>
       <section className="meal-timeline">
         {dailyRecord.mealSlots.map((mealName) => {

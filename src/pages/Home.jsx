@@ -1,4 +1,4 @@
-import { Camera } from "lucide-react";
+import { Camera, ChevronRight, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import CharacterPanel from "../components/CharacterPanel.jsx";
 import PageHeader from "../components/PageHeader.jsx";
@@ -14,22 +14,29 @@ export default function Home({ store }) {
 
   return (
     <>
-      <PageHeader title="咪咔 MIKA" subtitle="拍下饮食，一起成长！" action={<UserAvatar />} />
+      <PageHeader title="咔咔 World" subtitle="拍下饮食，和 MIKA 一起成长！" action={<UserAvatar />} />
 
       <section className="home-hero">
         <div className="home-hero__score">
           <span>今日健康评分</span>
           <strong>{dailyRecord.totalHealthScore}</strong>
-          <p>{dailyRecord.items.length} 条记录 · {dailyRecord.calorieTrend}</p>
+          <p>{dailyRecord.totalEnergy}/{dailyRecord.energyTarget} 能量 · {dailyRecord.items.length} 条记录</p>
         </div>
-        <CharacterPanel
-          status={character}
-          feedback="今天给 MIKA 一点清爽能量吧。"
-          featured
-          skinId={store.skinState.activeSkinId}
-          bodyForm={store.bodyProfile.form}
-          bodyFormLabel={store.bodyProfile.label}
-        />
+        <button className="mika-card-link" type="button" onClick={() => navigate("/character")}>
+          <CharacterPanel
+            status={character}
+            feedback={dailyRecord.summary}
+            featured
+            skinId={store.skinState.activeSkinId}
+            bodyForm={store.bodyProfile.form}
+            bodyFormLabel={store.bodyProfile.label}
+          />
+          <span className="mika-card-link__hint">
+            <Sparkles size={16} />
+            查看 MIKA
+            <ChevronRight size={16} />
+          </span>
+        </button>
       </section>
 
       <PrimaryButton icon={Camera} onClick={() => navigate("/scan")}>
@@ -44,8 +51,8 @@ export default function Home({ store }) {
 
       <section className="today-note card">
         <div>
-          <span>今日能量</span>
-          <strong>{dailyRecord.totalEnergy}/{dailyRecord.energyTarget}</strong>
+          <span>今日状态</span>
+          <strong>{dailyRecord.calorieTrend}</strong>
         </div>
         <p>{dailyRecord.summary}</p>
       </section>

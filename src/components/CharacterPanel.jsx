@@ -3,6 +3,14 @@ import FeedbackBubble from "./FeedbackBubble.jsx";
 
 const mikaAssetPath = `${import.meta.env.BASE_URL}assets/generated/mika-core.png`;
 
+function getStateTone(status) {
+  if (status.burden >= 58) return "burden";
+  if (status.energy <= 32) return "tired";
+  if (status.mood >= 84) return "glow";
+  if (status.health >= 78 && status.burden <= 24) return "fresh";
+  return "balanced";
+}
+
 export default function CharacterPanel({
   status,
   feedback,
@@ -12,10 +20,11 @@ export default function CharacterPanel({
   bodyFormLabel = status.bodyTrend,
 }) {
   const [assetFailed, setAssetFailed] = useState(false);
+  const stateTone = getStateTone(status);
 
   return (
     <section
-      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} ${
+      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} character-state--${stateTone} ${
         featured ? "character-panel--featured" : ""
       }`}
     >

@@ -15,13 +15,21 @@ export default function Success({ store }) {
   return (
     <>
       <PageHeader title="记录成功！" subtitle="今日记录已更新" />
-      <CharacterPanel
-        status={character}
-        feedback={latestFood?.feedback || "记录完成，继续轻松保持吧。"}
-        skinId={store.skinState.activeSkinId}
-        bodyForm={store.bodyProfile.form}
-        bodyFormLabel={store.bodyProfile.label}
-      />
+      <section className="success-hero">
+        <div className="success-message card">
+          <span>MIKA 已收到</span>
+          <strong>状态变清爽啦！</strong>
+          <p>{latestFood?.feedback || "今天吃点清爽的东西真不错！"}</p>
+        </div>
+        <CharacterPanel
+          status={character}
+          feedback="记录成功！继续轻松保持吧。"
+          featured
+          skinId={store.skinState.activeSkinId}
+          bodyForm={store.bodyProfile.form}
+          bodyFormLabel={store.bodyProfile.label}
+        />
+      </section>
       {latestFood && <FoodCard food={latestFood} showOriginal={false} />}
       {latestChanges && (
         <section className="card success-effects">

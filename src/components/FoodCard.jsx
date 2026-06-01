@@ -7,6 +7,7 @@ import ResultEffectList from "./ResultEffectList.jsx";
 export default function FoodCard({ food, showOriginal = true, defaultDetailsOpen = false }) {
   return (
     <article className="food-card card">
+      {showOriginal && <span className="food-card__alchemy">现实食物 → 像素健康卡</span>}
       {showOriginal && food.originalImage && (
         <div className="food-card__photo-wrap">
           <img className="food-card__photo" src={food.originalImage} alt="上传的食物照片" />
@@ -17,6 +18,7 @@ export default function FoodCard({ food, showOriginal = true, defaultDetailsOpen
         <div>
           <h2>{food.displayName}</h2>
           <p>{food.category} · {food.rarity}</p>
+          <span className="food-card__energy">{food.energyValue || 0} 能量</span>
           <div className="food-card__tags">
             <CalorieTag level={food.calorieLevel} />
             <HealthBadge grade={food.healthGrade} score={food.healthScore} />

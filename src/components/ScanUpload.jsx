@@ -33,6 +33,10 @@ export default function ScanUpload({ onReady }) {
         <strong>扫描食物</strong>
         <span>上传照片或模拟拍照</span>
       </div>
+      <div className="scan-mika-tip">
+        <span className="mini-mika mini-mika--pink"><i /></span>
+        <p>今日可无限记录，先从眼前这一餐开始。</p>
+      </div>
       <div className="scan-actions">
         <label className="upload-label">
           <input type="file" accept="image/*" capture="environment" onChange={handleFile} />

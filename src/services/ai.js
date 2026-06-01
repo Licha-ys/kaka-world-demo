@@ -15,5 +15,5 @@ export async function analyzeFood(imageFile) {
 
 export async function generatePixelItem(foodInfo) {
   // Asset boundary: today this maps food names to local PNGs; later it can call image generation.
-  return localPixelAssetMap[foodInfo.name] || "/assets/generated/placeholder-food.png";
+  return localPixelAssetMap[foodInfo.name] || `${import.meta.env.BASE_URL}assets/generated/placeholder-food.png`;
 }

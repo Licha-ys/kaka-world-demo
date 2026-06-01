@@ -1,11 +1,13 @@
+const assetBase = `${import.meta.env.BASE_URL}assets/generated/`;
+
 export const localPixelAssetMap = {
-  water: "/assets/generated/pixel-water.png",
-  apple: "/assets/generated/pixel-apple.png",
-  bread: "/assets/generated/pixel-bread.png",
-  coffee: "/assets/generated/pixel-coffee.png",
-  "milk-tea": "/assets/generated/pixel-milk-tea.png",
-  burger: "/assets/generated/pixel-burger.png",
-  chips: "/assets/generated/pixel-chips.png",
-  salad: "/assets/generated/pixel-salad.png",
-  egg: "/assets/generated/pixel-egg.png",
+  water: `${assetBase}pixel-water.png`,
+  apple: `${assetBase}pixel-apple.png`,
+  bread: `${assetBase}pixel-bread.png`,
+  coffee: `${assetBase}pixel-coffee.png`,
+  "milk-tea": `${assetBase}pixel-milk-tea.png`,
+  burger: `${assetBase}pixel-burger.png`,
+  chips: `${assetBase}pixel-chips.png`,
+  salad: `${assetBase}pixel-salad.png`,
+  egg: `${assetBase}pixel-egg.png`,
 };

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import FeedbackBubble from "./FeedbackBubble.jsx";
 
-const mikaAssetPath = "/assets/generated/mika-core.png";
+const mikaAssetPath = `${import.meta.env.BASE_URL}assets/generated/mika-core.png`;
 
 export default function CharacterPanel({
   status,

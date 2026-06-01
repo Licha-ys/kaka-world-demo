@@ -19,7 +19,7 @@ export default function ScanUpload({ onReady }) {
   }
 
   function handleMockShot() {
-    onReady({ file: null, preview: "/assets/generated/pixel-apple.png" });
+    onReady({ file: null, preview: `${import.meta.env.BASE_URL}assets/generated/pixel-apple.png` });
   }
 
   return (

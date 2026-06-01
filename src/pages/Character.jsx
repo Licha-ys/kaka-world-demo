@@ -6,12 +6,14 @@ import ExpandablePanel from "../components/ExpandablePanel.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import StatusBar from "../components/StatusBar.jsx";
 import { accessoryItems, petFriends } from "../data/petSocial.js";
+import { getMikaStateConfig, resolveMikaStateFromStatus } from "../data/mikaStates.js";
 import { getCharacterAdvice } from "../services/healthRules.js";
 
 export default function Character({ store }) {
   const navigate = useNavigate();
   const { character, dailyRecord } = store;
   const coreStats = ["hunger", "health", "energy", "mood", "burden"];
+  const mikaState = getMikaStateConfig(resolveMikaStateFromStatus(character));
 
   return (
     <>
@@ -36,7 +38,7 @@ export default function Character({ store }) {
         />
         <div className="character-hero__meta">
           <span>Lv.{character.level}</span>
-          <strong>{store.bodyProfile.label}</strong>
+          <strong>{mikaState.statusText}</strong>
           <p>{dailyRecord.calorieTrend} · {dailyRecord.items.length} 条记录</p>
           <small>{getCharacterAdvice(character)}</small>
         </div>

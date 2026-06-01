@@ -5,6 +5,7 @@ import FoodCard from "../components/FoodCard.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import SecondaryButton from "../components/SecondaryButton.jsx";
+import { getMikaStateConfig } from "../data/mikaStates.js";
 
 export default function Result({ store }) {
   const navigate = useNavigate();
@@ -15,6 +16,7 @@ export default function Result({ store }) {
   }, [latestFood, navigate]);
 
   if (!latestFood) return null;
+  const nextState = getMikaStateConfig(latestFood.mikaState);
 
   function handleRecord() {
     store.recordFood(latestFood);
@@ -26,6 +28,13 @@ export default function Result({ store }) {
       <PageHeader title="识别完成！" subtitle="这张食物卡已经准备好啦" back />
       <section className="result-spotlight">
         <FoodCard food={latestFood} defaultDetailsOpen />
+      </section>
+      <section className="next-mika-state card">
+        <span style={{ "--state-color": nextState.color }} />
+        <div>
+          <strong>喂给 MIKA 后：{nextState.statusText}</strong>
+          <p>{latestFood.feedbackText || nextState.feedbackText}</p>
+        </div>
       </section>
       <PrimaryButton icon={Utensils} onClick={handleRecord}>
         记录并喂给 MIKA

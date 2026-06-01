@@ -5,22 +5,28 @@ import PageHeader from "../components/PageHeader.jsx";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import StatCard from "../components/StatCard.jsx";
 import UserAvatar from "../components/UserAvatar.jsx";
+import { getHealthScoreVisual } from "../services/healthRules.js";
 
 export default function Home({ store }) {
   const navigate = useNavigate();
   const { character, dailyRecord } = store;
   const primaryStats = ["health", "energy", "mood"];
   const supportStats = ["hunger", "burden"];
+  const scoreVisual = getHealthScoreVisual(dailyRecord.totalHealthScore);
 
   return (
     <>
       <PageHeader title="咔咔 World" subtitle="拍下饮食，和 MIKA 一起成长！" action={<UserAvatar />} />
 
       <section className="home-hero">
-        <div className="home-hero__score">
+        <div
+          className={`home-hero__score ${scoreVisual.optionalBgClass}`}
+          style={{ "--score-color": scoreVisual.scoreColor }}
+        >
           <span>今日健康评分</span>
           <strong>{dailyRecord.totalHealthScore}</strong>
           <p>{dailyRecord.totalEnergy}/{dailyRecord.energyTarget} 能量 · {dailyRecord.items.length} 条记录</p>
+          <em>{scoreVisual.labelText}</em>
         </div>
         <button className="mika-card-link" type="button" onClick={() => navigate("/character")}>
           <CharacterPanel

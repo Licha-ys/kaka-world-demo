@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getMikaStateConfig, resolveMikaStateFromStatus } from "../data/mikaStates.js";
 import FeedbackBubble from "./FeedbackBubble.jsx";
 
 const mikaAssetPath = `${import.meta.env.BASE_URL}assets/generated/mika-core.png`;
+
+const proactiveActions = {
+  default_idle: ["blink", "mini-wave", "soft-tilt"],
+  fresh_light: ["micro-jump", "soft-tilt", "blink"],
+  hydrated: ["soft-tilt", "mini-wave", "blink"],
+  heavy_load: ["slow-droop", "blink"],
+  good_mood: ["micro-jump", "mini-wave", "blink"],
+  low_energy: ["slow-droop", "blink"],
+};
+
+function pickRandom(items) {
+  if (!items?.length) return "";
+  return items[Math.floor(Math.random() * items.length)];
+}
 
 function getStateTone(status) {
   const state = resolveMikaStateFromStatus(status);
@@ -23,18 +37,78 @@ export default function CharacterPanel({
   bodyFormLabel = status.bodyTrend,
 }) {
   const [assetFailed, setAssetFailed] = useState(false);
+  const [activePrompt, setActivePrompt] = useState("");
+  const [activeAction, setActiveAction] = useState("");
   const stateTone = getStateTone(status);
-  const stateConfig = getMikaStateConfig(resolveMikaStateFromStatus(status));
+  const stateId = resolveMikaStateFromStatus(status);
+  const stateConfig = getMikaStateConfig(stateId);
   const animationClass = status.animationClass || stateConfig.animationClass;
   const visualOverlay = status.visualOverlay || stateConfig.visualOverlay;
+  const bubbleText = activePrompt || feedback;
+
+  useEffect(() => {
+    if (!featured) {
+      setActivePrompt("");
+      setActiveAction("");
+      return undefined;
+    }
+
+    let timerId;
+    let clearId;
+    let disposed = false;
+    const prompts = stateConfig.activePrompts?.length ? stateConfig.activePrompts : [stateConfig.feedbackText];
+    const actions = proactiveActions[stateId] || proactiveActions.default_idle;
+
+    function clearActiveCue() {
+      setActivePrompt("");
+      setActiveAction("");
+    }
+
+    function scheduleCue() {
+      const delay = 10000 + Math.random() * 5000;
+      timerId = window.setTimeout(() => {
+        if (disposed) return;
+        if (document.hidden) {
+          scheduleCue();
+          return;
+        }
+
+        setActivePrompt(pickRandom(prompts));
+        setActiveAction(pickRandom(actions));
+
+        clearId = window.setTimeout(() => {
+          if (disposed) return;
+          clearActiveCue();
+          scheduleCue();
+        }, 3200);
+      }, delay);
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        window.clearTimeout(clearId);
+        clearActiveCue();
+      }
+    }
+
+    scheduleCue();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(timerId);
+      window.clearTimeout(clearId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [featured, stateConfig, stateId]);
 
   return (
     <section
-      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} character-state--${stateTone} ${animationClass} ${visualOverlay} ${
+      className={`character-panel card character-skin--${skinId} character-form--${bodyForm} character-state--${stateTone} ${animationClass} ${visualOverlay} ${activeAction ? `is-proactive proactive-${activeAction}` : ""} ${
         featured ? "character-panel--featured" : ""
       }`}
     >
-      <FeedbackBubble>{feedback}</FeedbackBubble>
+      <FeedbackBubble>{bubbleText}</FeedbackBubble>
       <div className="character-stage" aria-label="MIKA 宠物">
         {/* Core mascot asset generated from the MIKA reference; CSS character remains as a fallback. */}
         {!assetFailed && (

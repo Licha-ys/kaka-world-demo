@@ -1,21 +1,26 @@
 import DailyLogItem from "../components/DailyLogItem.jsx";
 import ExpandablePanel from "../components/ExpandablePanel.jsx";
 import PageHeader from "../components/PageHeader.jsx";
-import { getCharacterAdvice } from "../services/healthRules.js";
+import { getCharacterAdvice, getHealthScoreVisual } from "../services/healthRules.js";
 
 export default function Log({ store }) {
   const { character, dailyRecord } = store;
+  const scoreVisual = getHealthScoreVisual(dailyRecord.totalHealthScore);
 
   return (
     <>
       <PageHeader title="今日记录" subtitle="看看今天的饮食节奏" />
-      <section className="log-overview card">
+      <section
+        className={`log-overview card ${scoreVisual.optionalBgClass}`}
+        style={{ "--score-color": scoreVisual.scoreColor }}
+      >
         <div>
           <span>今日健康评分</span>
           <strong>{dailyRecord.totalHealthScore}</strong>
         </div>
         <p>{dailyRecord.items.length} 份记录 · {dailyRecord.calorieTrend}</p>
         <small>能量 {dailyRecord.totalEnergy}/{dailyRecord.energyTarget}</small>
+        <em>{scoreVisual.labelText}</em>
       </section>
       <section className="card log-summary">
         <strong>MIKA 的今日小结</strong>

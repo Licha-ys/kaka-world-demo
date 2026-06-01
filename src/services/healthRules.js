@@ -38,6 +38,47 @@ export function getBodyTrend(status) {
   return "负担";
 }
 
+export function getHealthScoreVisual(score) {
+  if (score >= 90) {
+    return {
+      scoreLevel: "excellent",
+      scoreColor: "#3fbf78",
+      labelText: "状态很棒",
+      optionalBgClass: "score-excellent",
+    };
+  }
+  if (score >= 75) {
+    return {
+      scoreLevel: "good",
+      scoreColor: "#7bcf8e",
+      labelText: "比较均衡",
+      optionalBgClass: "score-good",
+    };
+  }
+  if (score >= 60) {
+    return {
+      scoreLevel: "fair",
+      scoreColor: "#ffcf5a",
+      labelText: "还可以继续调整",
+      optionalBgClass: "score-fair",
+    };
+  }
+  if (score >= 40) {
+    return {
+      scoreLevel: "weak",
+      scoreColor: "#ffb06e",
+      labelText: "今天有点失衡",
+      optionalBgClass: "score-weak",
+    };
+  }
+  return {
+    scoreLevel: "attention",
+    scoreColor: "#ff7c9d",
+    labelText: "需要更关注一下饮食",
+    optionalBgClass: "score-attention",
+  };
+}
+
 export function calculateBodyProfile(bodyData) {
   // BMI only drives the pet's visual form; it is not medical advice or a diagnosis.
   const heightM = Number(bodyData.heightCm) / 100;
@@ -71,6 +112,8 @@ export function applyFoodEffects(status, food) {
     mikaState,
     animationClass: food.animationClass || stateConfig.animationClass,
     visualOverlay: food.visualOverlay || stateConfig.visualOverlay,
+    lastFedAt: new Date().toISOString(),
+    lastInteractionAt: new Date().toISOString(),
   };
 }
 

@@ -8,6 +8,9 @@ function food(overrides) {
     visualOverlay: state.visualOverlay,
     feedbackText: state.feedbackText,
     feedback: state.feedbackText,
+    stateTag: state.statusText,
+    optionalOverlay: state.visualOverlay,
+    scoreImpact: 0,
     ...overrides,
   };
 }
@@ -25,6 +28,7 @@ export const mockFoods = [
     rarity: "普通",
     pixelImage: localPixelAssetMap.water,
     mikaState: "hydrated",
+    scoreImpact: 8,
     effects: { hunger: 0, health: 5, energy: 3, mood: 2, burden: -2 },
   }),
   food({
@@ -39,6 +43,7 @@ export const mockFoods = [
     rarity: "良品",
     pixelImage: localPixelAssetMap.apple,
     mikaState: "fresh_light",
+    scoreImpact: 10,
     effects: { hunger: 8, health: 10, energy: 3, mood: 3, burden: -2 },
   }),
   food({
@@ -53,6 +58,7 @@ export const mockFoods = [
     rarity: "普通",
     pixelImage: localPixelAssetMap.bread,
     mikaState: "good_mood",
+    scoreImpact: 4,
     feedbackText: "补充能量完成，MIKA 的心情也亮起来了。",
     feedback: "补充能量完成，MIKA 的心情也亮起来了。",
     effects: { hunger: 15, health: 2, energy: 5, mood: 4, burden: 2 },
@@ -69,6 +75,7 @@ export const mockFoods = [
     rarity: "良品",
     pixelImage: localPixelAssetMap.coffee,
     mikaState: "hydrated",
+    scoreImpact: 2,
     feedbackText: "精神恢复了一些，也别忘了再补一杯水哦。",
     feedback: "精神恢复了一些，也别忘了再补一杯水哦。",
     effects: { hunger: 0, health: 0, energy: 12, mood: 3, burden: 1 },
@@ -85,6 +92,7 @@ export const mockFoods = [
     rarity: "稀有",
     pixelImage: localPixelAssetMap["milk-tea"],
     mikaState: "heavy_load",
+    scoreImpact: -8,
     effects: { hunger: 8, health: -3, energy: 4, mood: 8, burden: 8 },
   }),
   food({
@@ -99,6 +107,7 @@ export const mockFoods = [
     rarity: "稀有",
     pixelImage: localPixelAssetMap.burger,
     mikaState: "heavy_load",
+    scoreImpact: -10,
     effects: { hunger: 25, health: -5, energy: 8, mood: 6, burden: 8 },
   }),
   food({
@@ -113,6 +122,7 @@ export const mockFoods = [
     rarity: "普通",
     pixelImage: localPixelAssetMap.chips,
     mikaState: "heavy_load",
+    scoreImpact: -12,
     feedbackText: "很开心的小零食时间，不过 MIKA 感到一点点负担。",
     feedback: "很开心的小零食时间，不过 MIKA 感到一点点负担。",
     effects: { hunger: 10, health: -5, energy: 3, mood: 8, burden: 7 },
@@ -129,6 +139,7 @@ export const mockFoods = [
     rarity: "良品",
     pixelImage: localPixelAssetMap.salad,
     mikaState: "fresh_light",
+    scoreImpact: 8,
     effects: { hunger: 12, health: 8, energy: 6, mood: 4, burden: -3 },
   }),
   food({
@@ -143,6 +154,7 @@ export const mockFoods = [
     rarity: "良品",
     pixelImage: localPixelAssetMap.egg,
     mikaState: "good_mood",
+    scoreImpact: 6,
     feedbackText: "蛋白质补充完成，MIKA 今天也很有力量。",
     feedback: "蛋白质补充完成，MIKA 今天也很有力量。",
     effects: { hunger: 12, health: 6, energy: 6, mood: 4, burden: 1 },

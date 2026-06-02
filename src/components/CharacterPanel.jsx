@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMikaStateConfig, resolveMikaStateFromStatus } from "../data/mikaStates.js";
 import FeedbackBubble from "./FeedbackBubble.jsx";
-
-const mikaAssetPath = `${import.meta.env.BASE_URL}assets/generated/mika-core.png`;
+import MikaSequencePlayer from "./MikaSequencePlayer.jsx";
 
 const proactiveActions = {
   default_idle: ["blink", "mini-wave", "soft-tilt"],
@@ -32,11 +31,11 @@ export default function CharacterPanel({
   status,
   feedback,
   featured = false,
+  proactive = featured,
   skinId = "classic",
   bodyForm = "normal",
   bodyFormLabel = status.bodyTrend,
 }) {
-  const [assetFailed, setAssetFailed] = useState(false);
   const [activePrompt, setActivePrompt] = useState("");
   const [activeAction, setActiveAction] = useState("");
   const stateTone = getStateTone(status);
@@ -47,7 +46,7 @@ export default function CharacterPanel({
   const bubbleText = activePrompt || feedback;
 
   useEffect(() => {
-    if (!featured) {
+    if (!featured || !proactive) {
       setActivePrompt("");
       setActiveAction("");
       return undefined;
@@ -100,7 +99,7 @@ export default function CharacterPanel({
       window.clearTimeout(clearId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [featured, stateConfig, stateId]);
+  }, [featured, proactive, stateConfig, stateId]);
 
   return (
     <section
@@ -109,40 +108,8 @@ export default function CharacterPanel({
       }`}
     >
       <FeedbackBubble>{bubbleText}</FeedbackBubble>
-      <div className="character-stage" aria-label="MIKA 宠物">
-        {/* Core mascot asset generated from the MIKA reference; CSS character remains as a fallback. */}
-        {!assetFailed && (
-          <img
-            className="kaka-character-image"
-            src={mikaAssetPath}
-            alt=""
-            draggable="false"
-            onError={() => setAssetFailed(true)}
-          />
-        )}
-        {assetFailed && (
-          <div className="kaka-character">
-            <span className="kaka-ear kaka-ear--left" />
-            <span className="kaka-ear kaka-ear--right" />
-            <span className="kaka-highlight kaka-highlight--head" />
-            <span className="kaka-face">
-              <i className="kaka-eye kaka-eye--left" />
-              <i className="kaka-eye kaka-eye--right" />
-              <i className="kaka-mouth" />
-            </span>
-            <span className="kaka-body" />
-            <span className="kaka-tail" />
-            <span className="kaka-paw kaka-paw--left" />
-            <span className="kaka-paw kaka-paw--right" />
-            <span className="kaka-camera">
-              <i className="kaka-camera__top" />
-              <i className="kaka-camera__lens" />
-              <i className="kaka-camera__shine" />
-            </span>
-            <span className="kaka-spark kaka-spark--one" />
-            <span className="kaka-spark kaka-spark--two" />
-          </div>
-        )}
+      <div className="character-stage" aria-label="MIKA pet">
+        <MikaSequencePlayer stateId={stateId} className="kaka-character-image" />
         <div className="character-plate" />
       </div>
       <div className="character-summary">

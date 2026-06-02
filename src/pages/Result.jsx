@@ -2,6 +2,7 @@ import { RotateCcw, Utensils } from "lucide-react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import FoodCard from "../components/FoodCard.jsx";
+import MikaSequencePlayer from "../components/MikaSequencePlayer.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import PrimaryButton from "../components/PrimaryButton.jsx";
 import SecondaryButton from "../components/SecondaryButton.jsx";
@@ -30,7 +31,9 @@ export default function Result({ store }) {
         <FoodCard food={latestFood} defaultDetailsOpen />
       </section>
       <section className="next-mika-state card">
-        <span style={{ "--state-color": nextState.color }} />
+        <span style={{ "--state-color": nextState.color }}>
+          <MikaSequencePlayer stateId={latestFood.mikaState} className="next-mika-state__preview" />
+        </span>
         <div>
           <strong>喂给 MIKA 后：{nextState.statusText}</strong>
           <p>{latestFood.feedbackText || nextState.feedbackText}</p>

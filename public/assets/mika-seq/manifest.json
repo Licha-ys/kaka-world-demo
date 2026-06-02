@@ -1,0 +1,78 @@
+{
+  "frameSize": [1024, 1024],
+  "background": "transparent",
+  "states": {
+    "default_idle": {
+      "stateName": "Default idle",
+      "fps": 5,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/default_idle/frame_01.png",
+        "assets/mika-seq/default_idle/frame_02.png",
+        "assets/mika-seq/default_idle/frame_03.png",
+        "assets/mika-seq/default_idle/frame_04.png"
+      ]
+    },
+    "fresh_light": {
+      "stateName": "Fresh light",
+      "fps": 7,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/fresh_light/frame_01.png",
+        "assets/mika-seq/fresh_light/frame_02.png",
+        "assets/mika-seq/fresh_light/frame_03.png",
+        "assets/mika-seq/fresh_light/frame_04.png"
+      ]
+    },
+    "hydrated": {
+      "stateName": "Hydrated",
+      "fps": 6,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/hydrated/frame_01.png",
+        "assets/mika-seq/hydrated/frame_02.png",
+        "assets/mika-seq/hydrated/frame_03.png",
+        "assets/mika-seq/hydrated/frame_04.png"
+      ]
+    },
+    "heavy_load": {
+      "stateName": "Heavy load",
+      "fps": 4,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/heavy_load/frame_01.png",
+        "assets/mika-seq/heavy_load/frame_02.png",
+        "assets/mika-seq/heavy_load/frame_03.png",
+        "assets/mika-seq/heavy_load/frame_04.png"
+      ]
+    },
+    "good_mood": {
+      "stateName": "Good mood",
+      "fps": 8,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/good_mood/frame_01.png",
+        "assets/mika-seq/good_mood/frame_02.png",
+        "assets/mika-seq/good_mood/frame_03.png",
+        "assets/mika-seq/good_mood/frame_04.png"
+      ]
+    },
+    "low_energy": {
+      "stateName": "Low energy",
+      "fps": 3,
+      "loop": true,
+      "playbackMode": "loop",
+      "frames": [
+        "assets/mika-seq/low_energy/frame_01.png",
+        "assets/mika-seq/low_energy/frame_02.png",
+        "assets/mika-seq/low_energy/frame_03.png",
+        "assets/mika-seq/low_energy/frame_04.png"
+      ]
+    }
+  }
+}

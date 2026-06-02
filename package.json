@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate:pixel-assets": "node scripts/generate-pixel-assets.js",
-    "generate:placeholder-assets": "node scripts/create-placeholder-png-assets.js"
+    "generate:placeholder-assets": "node scripts/create-placeholder-png-assets.js",
+    "generate:mika-seq": "python scripts/generate-mika-seq-assets.py"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.5.2",

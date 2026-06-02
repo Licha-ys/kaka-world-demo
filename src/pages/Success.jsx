@@ -25,6 +25,7 @@ export default function Success({ store }) {
           status={character}
           feedback="记录成功！继续轻松保持吧。"
           featured
+          proactive={false}
           skinId={store.skinState.activeSkinId}
           bodyForm={store.bodyProfile.form}
           bodyFormLabel={store.bodyProfile.label}
